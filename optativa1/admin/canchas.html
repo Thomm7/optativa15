@@ -1,0 +1,168 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SportCenter – Canchas</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <style>
+    .sidebar-nav a.nav-item, .sidebar-footer a.nav-item {
+      text-decoration: none;
+      display: flex;
+      align-items: center;
+    }
+  </style>
+</head>
+<body>
+
+<div id="page-app" class="page active">
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span>SportCenter</span>
+      <button class="sidebar-hamburger" title="Colapsar menú">☰</button>
+    </div>
+
+    <div class="sidebar-nav">
+      <a href="canchas.html" class="nav-item active">
+        <span class="nav-icon">📅</span> Calendario de Canchas
+      </a>
+      <a href="inventario.html" class="nav-item">
+        <span class="nav-icon">📦</span> Inventario de Equipos
+      </a>
+      <a href="tickets.html" class="nav-item">
+        <span class="nav-icon">🎫</span> Sistema de Tickets
+      </a>
+      <a href="reportes.html" class="nav-item">
+        <span class="nav-icon">📊</span> Reportes de Ventas
+      </a>
+    </div>
+
+    <div class="sidebar-footer">
+      <a href="../index.html" class="nav-item">
+        <span class="nav-icon">👤</span> Vista Cliente
+      </a>
+      <a href="../index.php?page=logout" class="nav-item" style="color:var(--danger)">
+        <span class="nav-icon">🚪</span> Cerrar Sesión
+      </a>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="content-view active" id="view-canchas">
+      <header class="page-header-row">
+        <div class="page-header" style="margin-bottom:0">
+          <h1>📅 Calendario de Canchas</h1>
+          <p>Gestiona las reservas y disponibilidad de todas las canchas deportivas</p>
+        </div>
+        <button class="btn btn-accent" onclick="document.getElementById('modal-reserva').classList.add('open')">＋ Nueva Reserva</button>
+      </header>
+      <div style="margin:24px 0 0"></div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div><div class="stat-label">Reservas Hoy</div><div class="stat-value">24</div></div>
+          <div class="stat-icon si-green">📅</div>
+        </div>
+        <div class="stat-card">
+          <div><div class="stat-label">Canchas Activas</div><div class="stat-value">4</div></div>
+          <div class="stat-icon si-teal">📍</div>
+        </div>
+        <div class="stat-card">
+          <div><div class="stat-label">Horas Ocupadas</div><div class="stat-value">18h</div></div>
+          <div class="stat-icon si-blue">🕐</div>
+        </div>
+        <div class="stat-card">
+          <div><div class="stat-label">Clientes</div><div class="stat-value">156</div></div>
+          <div class="stat-icon si-purple">👥</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-header">
+          <div>
+            <div class="panel-title">Calendario de Disponibilidad</div>
+            <div class="panel-sub" id="cal-date-label">martes, 14 de abril de 2026</div>
+          </div>
+          <div class="cal-nav">
+            <button class="btn btn-ghost">Anterior</button>
+            <button class="btn btn-ghost active-btn">Hoy</button>
+            <button class="btn btn-ghost">Siguiente</button>
+          </div>
+        </div>
+
+        <div class="cal-grid">
+          <table class="cal-table" id="cal-table">
+            <thead>
+              <tr>
+                <th></th>
+                <th>8:00</th><th>9:00</th><th>10:00</th><th>11:00</th>
+                <th>12:00</th><th>13:00</th><th>14:00</th><th>15:00</th>
+                <th>16:00</th><th>17:00</th><th>18:00</th><th>19:00</th>
+                <th>20:00</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td>Cancha 1 – Fútbol</td>
+                <td></td><td></td>
+                <td><div class="cal-event ce-green">Reservado<br><small>2h</small></div></td>
+                <td></td><td></td><td></td><td></td><td></td>
+                <td><div class="cal-event ce-green">Reservado<br><small>1h</small></div></td>
+                <td></td><td></td><td></td><td></td>
+              </tr>
+              <tr>
+                <td>Cancha 2 – Básquet</td>
+                <td></td><td></td><td></td><td></td>
+                <td><div class="cal-event ce-blue">Reservado<br><small>Club Deportivo</small></div></td>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+              </tr>
+              <tr>
+                <td>Cancha 3 – Tenis</td>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+                <td><div class="cal-event ce-red">Mantenimiento</div></td>
+                <td></td><td></td><td></td><td></td><td></td>
+              </tr>
+              <tr>
+                <td>Cancha 4 – Vóley</td>
+                <td></td><td></td><td></td><td></td><td></td>
+                <td><div class="cal-event ce-green">Reservado<br><small>Ana López</small></div></td>
+                <td></td><td></td><td></td><td></td><td></td><td></td><td></td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+<!-- Modal CSS Only fallback -->
+<div class="modal-overlay" id="modal-reserva" onclick="if(event.target===this) this.classList.remove('open')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>📅 Nueva Reserva</h3>
+      <button class="modal-close" onclick="document.getElementById('modal-reserva').classList.remove('open')">✕</button>
+    </div>
+    <div class="form-group"><label>Cliente</label><input type="text" placeholder="Nombre del cliente" /></div>
+    <div class="form-group"><label>Cancha</label>
+      <select><option>Cancha 1 – Fútbol</option><option>Cancha 2 – Básquet</option><option>Cancha 3 – Tenis</option><option>Cancha 4 – Vóley</option></select>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="form-group"><label>Fecha</label><input type="date" /></div>
+      <div class="form-group"><label>Hora</label><input type="time" /></div>
+    </div>
+    <div class="form-group"><label>Duración</label>
+      <select><option>1 hora</option><option>2 horas</option><option>3 horas</option></select>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="document.getElementById('modal-reserva').classList.remove('open')">Cancelar</button>
+      <button class="btn btn-accent" onclick="document.getElementById('modal-reserva').classList.remove('open')">Guardar Reserva</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

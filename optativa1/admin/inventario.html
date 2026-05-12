@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SportCenter – Inventario</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <style>
+    .sidebar-nav a.nav-item, .sidebar-footer a.nav-item { text-decoration: none; display: flex; align-items: center; }
+  </style>
+</head>
+<body>
+
+<div id="page-app" class="page active">
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span>SportCenter</span>
+      <button class="sidebar-hamburger" title="Colapsar menú">☰</button>
+    </div>
+    <div class="sidebar-nav">
+      <a href="canchas.html" class="nav-item">
+        <span class="nav-icon">📅</span> Calendario de Canchas
+      </a>
+      <a href="inventario.html" class="nav-item active">
+        <span class="nav-icon">📦</span> Inventario de Equipos
+      </a>
+      <a href="tickets.html" class="nav-item">
+        <span class="nav-icon">🎫</span> Sistema de Tickets
+      </a>
+      <a href="reportes.html" class="nav-item">
+        <span class="nav-icon">📊</span> Reportes de Ventas
+      </a>
+    </div>
+    <div class="sidebar-footer">
+      <a href="../index.html" class="nav-item"><span class="nav-icon">👤</span> Vista Cliente</a>
+      <a href="../index.php?page=logout" class="nav-item" style="color:var(--danger)"><span class="nav-icon">🚪</span> Cerrar Sesión</a>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="content-view active" id="view-inventario">
+      <header class="page-header">
+        <h1>📦 Inventario de Equipos</h1>
+        <p>Gestiona el stock de implementos deportivos del complejo</p>
+      </header>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div><div class="stat-label">Stock Total</div><div class="stat-value">158</div></div>
+          <div class="stat-icon si-green">📦</div>
+        </div>
+        <div class="stat-card">
+          <div><div class="stat-label">Disponible</div><div class="stat-value num-green">51</div></div>
+          <div class="stat-icon si-teal">📦</div>
+        </div>
+        <div class="stat-card">
+          <div><div class="stat-label">Alquilados</div><div class="stat-value num-blue">66</div></div>
+          <div class="stat-icon si-blue">📦</div>
+        </div>
+        <div class="stat-card">
+          <div><div class="stat-label">Mantenimiento</div><div class="stat-value num-orange">10</div></div>
+          <div class="stat-icon si-orange">📦</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="toolbar">
+          <div class="search-bar">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Buscar por nombre o categoría..." />
+          </div>
+          <button class="btn btn-accent" onclick="document.getElementById('modal-articulo').classList.add('open')">＋ Añadir Nuevo Artículo</button>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>Artículo</th><th>Categoría</th><th>Stock Total</th>
+              <th>Disponible</th><th>Alquilado</th><th>Mantenimiento</th>
+              <th>Precio/Hora</th><th>Estado</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>Balón de Fútbol</td><td><span class="badge badge-gray">Balones</span></td><td>25</td><td class="num-green">15</td><td class="num-blue">8</td><td class="num-orange">2</td><td>$ 5,000</td><td><span class="badge badge-green">Disponible</span></td>
+            </tr>
+            <tr>
+              <td>Balón de Básquet</td><td><span class="badge badge-gray">Balones</span></td><td>15</td><td class="num-green">10</td><td class="num-blue">5</td><td class="num-orange">0</td><td>$ 5,000</td><td><span class="badge badge-green">Disponible</span></td>
+            </tr>
+            <tr>
+              <td>Raqueta de Tenis</td><td><span class="badge badge-gray">Raquetas</span></td><td>20</td><td class="num-green">5</td><td class="num-blue">12</td><td class="num-orange">3</td><td>$ 10,000</td><td><span class="badge badge-green">Disponible</span></td>
+            </tr>
+            <tr>
+              <td>Red de Vóley</td><td><span class="badge badge-gray">Equipamiento</span></td><td>4</td><td class="num-green">1</td><td class="num-blue">2</td><td class="num-orange">1</td><td>$ 12,000</td><td><span class="badge badge-orange">Stock Bajo</span></td>
+            </tr>
+            <tr>
+              <td>Chaleco Deportivo</td><td><span class="badge badge-gray">Indumentaria</span></td><td>40</td><td class="num-green">8</td><td class="num-blue">24</td><td class="num-orange">4</td><td>$ 3,000</td><td><span class="badge badge-green">Disponible</span></td>
+            </tr>
+            <tr>
+              <td>Conos de Entrenamiento</td><td><span class="badge badge-gray">Equipamiento</span></td><td>50</td><td class="num-green">12</td><td class="num-blue">15</td><td class="num-orange">0</td><td>$ 2,000</td><td><span class="badge badge-green">Disponible</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="modal-overlay" id="modal-articulo" onclick="if(event.target===this) this.classList.remove('open')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>📦 Añadir Artículo</h3>
+      <button class="modal-close" onclick="document.getElementById('modal-articulo').classList.remove('open')">✕</button>
+    </div>
+    <div class="form-group"><label>Nombre del Artículo</label><input type="text" placeholder="Ej: Balón de Fútbol" /></div>
+    <div class="form-group"><label>Categoría</label>
+      <select><option>Balones</option><option>Raquetas</option><option>Equipamiento</option><option>Indumentaria</option></select>
+    </div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="form-group"><label>Stock Total</label><input type="number" placeholder="0" min="0" /></div>
+      <div class="form-group"><label>Precio/Hora (S/)</label><input type="number" placeholder="0.00" min="0" step="0.5" /></div>
+    </div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="document.getElementById('modal-articulo').classList.remove('open')">Cancelar</button>
+      <button class="btn btn-accent" onclick="document.getElementById('modal-articulo').classList.remove('open')">Añadir Artículo</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

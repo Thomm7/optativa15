@@ -1,0 +1,154 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SportCenter – Tickets</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <style>
+    .sidebar-nav a.nav-item, .sidebar-footer a.nav-item { text-decoration: none; display: flex; align-items: center; }
+  </style>
+</head>
+<body>
+
+<div id="page-app" class="page active">
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span>SportCenter</span>
+      <button class="sidebar-hamburger" title="Colapsar menú">☰</button>
+    </div>
+    <div class="sidebar-nav">
+      <a href="canchas.html" class="nav-item">
+        <span class="nav-icon">📅</span> Calendario de Canchas
+      </a>
+      <a href="inventario.html" class="nav-item">
+        <span class="nav-icon">📦</span> Inventario de Equipos
+      </a>
+      <a href="tickets.html" class="nav-item active">
+        <span class="nav-icon">🎫</span> Sistema de Tickets
+      </a>
+      <a href="reportes.html" class="nav-item">
+        <span class="nav-icon">📊</span> Reportes de Ventas
+      </a>
+    </div>
+    <div class="sidebar-footer">
+      <a href="../index.html" class="nav-item"><span class="nav-icon">👤</span> Vista Cliente</a>
+      <a href="../index.php?page=logout" class="nav-item" style="color:var(--danger)"><span class="nav-icon">🚪</span> Cerrar Sesión</a>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="content-view active" id="view-tickets">
+      <header class="page-header-row">
+        <div class="page-header" style="margin-bottom:0">
+          <h1>🎫 Sistema de Tickets</h1>
+          <p>Gestiona mantenimientos, reparaciones y solicitudes de equipamiento</p>
+        </div>
+        <button class="btn btn-accent" onclick="document.getElementById('modal-ticket').classList.add('open')">＋ Nuevo Ticket</button>
+      </header>
+      <div style="margin:24px 0 0"></div>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div><div class="stat-label">Total Tickets</div><div class="stat-value">2</div></div>
+          <div class="stat-icon si-blue">📦</div>
+        </div>
+        <div class="stat-card">
+          <div><div class="stat-label">Abiertos</div><div class="stat-value">1</div></div>
+          <div class="stat-icon si-teal">🕐</div>
+        </div>
+        <div class="stat-card">
+          <div><div class="stat-label">En Progreso</div><div class="stat-value">1</div></div>
+          <div class="stat-icon si-green">🔧</div>
+        </div>
+        <div class="stat-card">
+          <div><div class="stat-label">Urgentes</div><div class="stat-value">0</div></div>
+          <div class="stat-icon si-red">⏰</div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="toolbar" style="flex-wrap:wrap;gap:8px">
+          <div class="search-bar" style="flex:1;min-width:200px">
+            <span class="search-icon">🔍</span>
+            <input type="text" placeholder="Buscar por ID, título o equipo..." />
+          </div>
+          <select style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);outline:none">
+            <option value="">Todos los estados</option>
+            <option value="Abierto">Abierto</option>
+            <option value="En Progreso">En Progreso</option>
+            <option value="Cerrado">Cerrado</option>
+          </select>
+          <select style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:10px 14px;color:var(--text);outline:none">
+            <option value="">Todas las prioridades</option>
+            <option value="Urgente">Urgente</option>
+            <option value="Alta">Alta</option>
+            <option value="Media">Media</option>
+            <option value="Baja">Baja</option>
+          </select>
+        </div>
+
+        <table class="data-table">
+          <thead>
+            <tr>
+              <th>ID</th><th>Tipo</th><th>Título</th><th>Equipo</th>
+              <th>Prioridad</th><th>Estado</th><th>Fecha</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr class="ticket-row">
+              <td><span class="badge badge-gray">TKT-001</span></td>
+              <td>🔧 Mantenimiento</td>
+              <td>
+                <div style="font-weight:600;font-size:13px">Balones de fútbol necesitan reemplazo</div>
+                <div style="font-size:11px;color:var(--text2);margin-top:3px">5 balones presentan desgaste excesivo y pérdida de presión</div>
+              </td>
+              <td>Balón de Fútbol</td>
+              <td><span class="badge badge-orange">Alta</span></td>
+              <td><span class="badge badge-blue">Abierto</span></td>
+              <td style="color:var(--text2)">2026-04-10</td>
+            </tr>
+            <tr class="ticket-row">
+              <td><span class="badge badge-gray">TKT-002</span></td>
+              <td>🛒 Compra</td>
+              <td>
+                <div style="font-weight:600;font-size:13px">Comprar nuevas raquetas de tenis</div>
+                <div style="font-size:11px;color:var(--text2);margin-top:3px">Stock bajo, necesitamos 10 raquetas adicionales para alta demanda</div>
+              </td>
+              <td>Raqueta de Tenis</td>
+              <td><span class="badge badge-blue">Media</span></td>
+              <td><span class="badge badge-green">En Progreso</span></td>
+              <td style="color:var(--text2)">2026-04-11</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </main>
+</div>
+
+<div class="modal-overlay" id="modal-ticket" onclick="if(event.target===this) this.classList.remove('open')">
+  <div class="modal">
+    <div class="modal-header">
+      <h3>🎫 Nuevo Ticket</h3>
+      <button class="modal-close" onclick="document.getElementById('modal-ticket').classList.remove('open')">✕</button>
+    </div>
+    <div class="form-group"><label>Título</label><input type="text" placeholder="Describe el problema brevemente" /></div>
+    <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px">
+      <div class="form-group"><label>Tipo</label><select><option>Mantenimiento</option><option>Compra</option><option>Reparación</option><option>Problema</option></select></div>
+      <div class="form-group"><label>Prioridad</label><select><option>Baja</option><option>Media</option><option>Alta</option><option>Urgente</option></select></div>
+    </div>
+    <div class="form-group"><label>Equipo afectado</label><input type="text" placeholder="Ej: Balón de Fútbol" /></div>
+    <div class="form-group"><label>Descripción</label><textarea placeholder="Detalle el problema o solicitud..."></textarea></div>
+    <div class="modal-footer">
+      <button class="btn btn-ghost" onclick="document.getElementById('modal-ticket').classList.remove('open')">Cancelar</button>
+      <button class="btn btn-accent" onclick="document.getElementById('modal-ticket').classList.remove('open')">Crear Ticket</button>
+    </div>
+  </div>
+</div>
+
+</body>
+</html>

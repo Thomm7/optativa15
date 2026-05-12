@@ -1,0 +1,243 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SportCenter – Reportes</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../css/global.css" />
+  <link rel="stylesheet" href="../css/dashboard.css" />
+  <style>
+    .sidebar-nav a.nav-item, .sidebar-footer a.nav-item { text-decoration: none; display: flex; align-items: center; }
+  </style>
+</head>
+<body>
+
+<div id="page-app" class="page active">
+  <nav class="sidebar" id="sidebar">
+    <div class="sidebar-logo">
+      <span>SportCenter</span>
+      <button class="sidebar-hamburger" title="Colapsar menú">☰</button>
+    </div>
+    <div class="sidebar-nav">
+      <a href="canchas.html" class="nav-item">
+        <span class="nav-icon">📅</span> Calendario de Canchas
+      </a>
+      <a href="inventario.html" class="nav-item">
+        <span class="nav-icon">📦</span> Inventario de Equipos
+      </a>
+      <a href="tickets.html" class="nav-item">
+        <span class="nav-icon">🎫</span> Sistema de Tickets
+      </a>
+      <a href="reportes.html" class="nav-item active">
+        <span class="nav-icon">📊</span> Reportes de Ventas
+      </a>
+    </div>
+    <div class="sidebar-footer">
+      <a href="../index.html" class="nav-item"><span class="nav-icon">👤</span> Vista Cliente</a>
+      <a href="../index.php?page=logout" class="nav-item" style="color:var(--danger)"><span class="nav-icon">🚪</span> Cerrar Sesión</a>
+    </div>
+  </nav>
+
+  <main class="main-content">
+    <div class="content-view active" id="view-reportes">
+      <header class="page-header-row" style="align-items: center; margin-bottom: 28px;">
+        <div class="page-header" style="margin-bottom:0">
+          <h1>Reportes de Ventas</h1>
+          <p>Análisis de ingresos y rendimiento del complejo deportivo</p>
+        </div>
+        <div style="display:flex; gap:10px; align-items:center;">
+          <select style="background:var(--bg3);border:1px solid var(--border);border-radius:8px;padding:9px 12px;color:var(--text);outline:none;font-size:13px;">
+            <option>Este Mes</option><option>Mes Anterior</option>
+          </select>
+          <button class="btn btn-ghost" style="font-size:13px;">📥 Exportar</button>
+        </div>
+      </header>
+
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div style="flex:1">
+            <div class="stat-label">Ingresos del Mes</div>
+            <div class="stat-value">$ 21,300</div>
+            <div class="stat-trend trend-up">📈 +12.8% vs mes anterior</div>
+          </div>
+          <div class="stat-icon si-green">$</div>
+        </div>
+        <div class="stat-card">
+          <div style="flex:1">
+            <div class="stat-label">Reservas Totales</div>
+            <div class="stat-value">245</div>
+            <div class="stat-trend trend-up">📈 +14.5% vs mes anterior</div>
+          </div>
+          <div class="stat-icon si-blue">📅</div>
+        </div>
+        <div class="stat-card">
+          <div style="flex:1">
+            <div class="stat-label">Ticket Promedio</div>
+            <div class="stat-value">$ 86.94</div>
+            <div class="stat-trend trend-down">📉 -2.1% vs mes anterior</div>
+          </div>
+          <div class="stat-icon si-green" style="background:#e8f5e9;color:#2e7d32;">$</div>
+        </div>
+        <div class="stat-card">
+          <div style="flex:1">
+            <div class="stat-label">Clientes Activos</div>
+            <div class="stat-value">156</div>
+            <div class="stat-trend trend-up">📈 +8.3% vs mes anterior</div>
+          </div>
+          <div class="stat-icon si-purple">👥</div>
+        </div>
+      </div>
+
+      <div class="report-grid">
+        <!-- Tendencia de Ingresos -->
+        <div class="panel">
+          <div class="panel-header" style="margin-bottom:24px;">
+            <div>
+              <div class="panel-title">Tendencia de Ingresos</div>
+              <div class="panel-sub">Evolución mensual de ingresos y reservas</div>
+            </div>
+          </div>
+          <div class="line-chart-container" style="position:relative; height: 260px; width: 100%; border-left: 1px dashed var(--border); border-bottom: 1px dashed var(--border); padding-left: 10px; padding-bottom: 20px;">
+            <div style="position:absolute; bottom:-25px; left:0; width:100%; display:flex; justify-content:space-between; color:var(--text2); font-size:11px;">
+              <span>Ene</span><span>Feb</span><span>Mar</span><span>Abr</span><span>May</span><span>Jun</span>
+            </div>
+            <div style="position:absolute; left:-50px; top:0; height:100%; display:flex; flex-direction:column; justify-content:space-between; color:var(--text2); font-size:11px; text-align:right;">
+              <span>22000</span><span>16500</span><span>11000</span><span>5500</span><span>0</span>
+            </div>
+            <svg viewBox="0 0 500 240" style="width:100%; height:100%; overflow:visible;">
+               <polyline fill="none" stroke="var(--teal)" stroke-width="2" points="0,180 100,150 200,80 300,100 400,50 500,20"/>
+               <circle cx="0" cy="180" r="4" fill="var(--teal)"/>
+               <circle cx="100" cy="150" r="4" fill="var(--teal)"/>
+               <circle cx="200" cy="80" r="4" fill="var(--teal)"/>
+               <circle cx="300" cy="100" r="4" fill="var(--teal)"/>
+               <circle cx="400" cy="50" r="4" fill="var(--teal)" stroke="#fff" stroke-width="2"/>
+               <circle cx="500" cy="20" r="4" fill="var(--teal)"/>
+               <line x1="0" y1="60" x2="500" y2="60" stroke="var(--border)" stroke-dasharray="4" />
+               <line x1="0" y1="120" x2="500" y2="120" stroke="var(--border)" stroke-dasharray="4" />
+               <line x1="0" y1="180" x2="500" y2="180" stroke="var(--border)" stroke-dasharray="4" />
+               <line x1="100" y1="0" x2="100" y2="240" stroke="var(--border)" stroke-dasharray="4" />
+               <line x1="200" y1="0" x2="200" y2="240" stroke="var(--border)" stroke-dasharray="4" />
+               <line x1="300" y1="0" x2="300" y2="240" stroke="var(--border)" stroke-dasharray="4" />
+               <line x1="400" y1="0" x2="400" y2="240" stroke="var(--border)" stroke-dasharray="4" />
+               <line x1="500" y1="0" x2="500" y2="240" stroke="var(--border)" stroke-dasharray="4" />
+               <g transform="translate(140, 20)">
+                 <rect x="0" y="0" width="140" height="70" rx="8" fill="#fff" filter="drop-shadow(0 4px 6px rgba(0,0,0,0.1))"/>
+                 <text x="15" y="30" font-family="Inter" font-size="12" fill="var(--info)" font-weight="600">Ingresos (S/) : 18900</text>
+                 <text x="15" y="52" font-family="Inter" font-size="12" fill="var(--teal)" font-weight="600">Reservas : 215</text>
+               </g>
+            </svg>
+            <div style="position:absolute; bottom:-45px; left:0; width:100%; display:flex; justify-content:center; gap: 15px; font-size:12px;">
+              <span style="color:var(--info); display:flex; align-items:center; gap:4px;">
+                <div style="width:8px;height:2px;background:var(--info);display:inline-block"></div> Ingresos ($)
+              </span>
+              <span style="color:var(--teal); display:flex; align-items:center; gap:4px;">
+                <div style="width:8px;height:2px;background:var(--teal);display:inline-block"></div> Reservas
+              </span>
+            </div>
+          </div>
+          <div style="height: 48px;"></div>
+        </div>
+
+        <!-- Uso de Canchas -->
+        <div class="panel">
+          <div class="panel-header" style="margin-bottom:24px;">
+            <div>
+              <div class="panel-title">Uso de Canchas</div>
+              <div class="panel-sub">Distribución porcentual por cancha</div>
+            </div>
+          </div>
+          <div class="pie-wrap" style="display:flex; justify-content:center; align-items:center; height: 260px; position:relative;">
+            <svg width="240" height="240" viewBox="0 0 240 240" style="transform: rotate(-90deg);">
+              <circle cx="120" cy="120" r="120" fill="transparent" stroke="var(--info)" stroke-width="120" stroke-dasharray="264 754" />
+              <circle cx="120" cy="120" r="120" fill="transparent" stroke="var(--teal)" stroke-width="120" stroke-dasharray="188 754" stroke-dashoffset="-264" />
+              <circle cx="120" cy="120" r="120" fill="transparent" stroke="var(--warn)" stroke-width="120" stroke-dasharray="166 754" stroke-dashoffset="-452" />
+              <circle cx="120" cy="120" r="120" fill="transparent" stroke="#f97316" stroke-width="120" stroke-dasharray="136 754" stroke-dashoffset="-618" />
+              <line x1="120" y1="120" x2="240" y2="120" stroke="var(--bg2)" stroke-width="2"/>
+              <line x1="120" y1="120" x2="160" y2="230" stroke="var(--bg2)" stroke-width="2"/>
+              <line x1="120" y1="120" x2="10" y2="160" stroke="var(--bg2)" stroke-width="2"/>
+              <line x1="120" y1="120" x2="20" y2="50" stroke="var(--bg2)" stroke-width="2"/>
+            </svg>
+            <div style="position:absolute; top:20px; right:15px; color:var(--info); font-size:12px; font-weight:600;">Cancha 1: 35%</div>
+            <div style="position:absolute; bottom:60px; left:10px; color:var(--teal); font-size:12px; font-weight:600;">Cancha 2: 25%</div>
+            <div style="position:absolute; bottom:20px; right:60px; color:var(--warn); font-size:12px; font-weight:600;">Cancha 3: 22%</div>
+            <div style="position:absolute; top:40px; right:-20px; color:#f97316; font-size:12px; font-weight:600;">Cancha 4: 18%</div>
+          </div>
+        </div>
+
+        <!-- Ingresos por Equipamiento -->
+        <div class="panel">
+          <div class="panel-header" style="margin-bottom:30px;">
+            <div>
+              <div class="panel-title">Ingresos por Equipamiento</div>
+              <div class="panel-sub">Comparativa de alquiler de implementos</div>
+            </div>
+          </div>
+          <div class="bar-chart-container" style="position:relative; height: 230px; width: 100%; border-left: 1px dashed var(--border); border-bottom: 1px dashed var(--border); padding-left: 10px;">
+            <div style="position:absolute; bottom:-25px; left:20px; width:100%; display:flex; justify-content:space-around; color:var(--text2); font-size:11px; padding-right:30px;">
+              <span>Balones</span><span>Raquetas</span><span>Equipamiento</span>
+            </div>
+            <div style="position:absolute; left:-40px; top:0; height:100%; display:flex; flex-direction:column; justify-content:space-between; color:var(--text2); font-size:11px; text-align:right;">
+              <span>8000</span><span>6000</span><span>4000</span><span>2000</span><span>0</span>
+            </div>
+            <svg viewBox="0 0 400 230" style="width:100%; height:100%; overflow:visible; position:absolute; left:10px; top:0;">
+               <line x1="0" y1="57.5" x2="400" y2="57.5" stroke="var(--border)" stroke-dasharray="4" />
+               <line x1="0" y1="115" x2="400" y2="115" stroke="var(--border)" stroke-dasharray="4" />
+               <line x1="0" y1="172.5" x2="400" y2="172.5" stroke="var(--border)" stroke-dasharray="4" />
+               <line x1="133" y1="0" x2="133" y2="230" stroke="var(--border)" stroke-dasharray="4" />
+               <line x1="266" y1="0" x2="266" y2="230" stroke="var(--border)" stroke-dasharray="4" />
+               <line x1="400" y1="0" x2="400" y2="230" stroke="var(--border)" stroke-dasharray="4" />
+            </svg>
+            <div style="position:absolute; bottom:0; left:30px; width:calc(100% - 60px); height:100%; display:flex; justify-content:space-around; align-items:flex-end;">
+              <div style="background:var(--info); width:50px; height:55%; border-radius: 4px 4px 0 0;"></div>
+              <div style="background:var(--info); width:50px; height:80%; border-radius: 4px 4px 0 0;"></div>
+              <div style="background:var(--info); width:50px; height:35%; border-radius: 4px 4px 0 0;"></div>
+            </div>
+          </div>
+          <div style="height: 30px;"></div>
+        </div>
+
+        <!-- Mejores Clientes -->
+        <div class="panel">
+          <div class="panel-header" style="margin-bottom:20px;">
+            <div>
+              <div class="panel-title">Mejores Clientes</div>
+              <div class="panel-sub">Top 5 clientes por gastos del mes</div>
+            </div>
+          </div>
+          <div class="client-list">
+            <div class="c-list-item">
+              <div class="c-rank r-1">1</div>
+              <div style="flex:1"><div class="c-name">Club Deportivo Los Leones</div><div class="c-res">18 reservas</div></div>
+              <div class="c-val">$ 2,850</div>
+            </div>
+            <div class="c-list-item">
+              <div class="c-rank r-2">2</div>
+              <div style="flex:1"><div class="c-name">Juan Pérez</div><div class="c-res">12 reservas</div></div>
+              <div class="c-val">$ 1,420</div>
+            </div>
+            <div class="c-list-item">
+              <div class="c-rank r-3">3</div>
+              <div style="flex:1"><div class="c-name">María García</div><div class="c-res">9 reservas</div></div>
+              <div class="c-val">$ 1,180</div>
+            </div>
+            <div class="c-list-item">
+              <div class="c-rank r-other">4</div>
+              <div style="flex:1"><div class="c-name">Carlos Rodriguez</div><div class="c-res">8 reservas</div></div>
+              <div class="c-val">$ 980</div>
+            </div>
+            <div class="c-list-item" style="margin-bottom:0;">
+              <div class="c-rank r-other">5</div>
+              <div style="flex:1"><div class="c-name">Ana López</div><div class="c-res">7 reservas</div></div>
+              <div class="c-val">$ 850</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+</div>
+
+</body>
+</html>
